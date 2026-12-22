@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Burn my plan</title>
+<meta name="claude:search" content="A guessing game about AI spending. Pick your monthly AI plan or type an amount, guess how long it lasts at the daily spend of an Anthropic researcher, then light the banknote and watch it burn. Green banknote, real flames, a stopwatch and a score.">
+<meta name="description" content="Guess how long your AI plan lasts at an Anthropic researcher's pace. Then light it.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='8' width='32' height='17' rx='2' fill='%23bfe3c4'/%3E%3Cpath d='M22 2c1 6 8 8 6 16-1 5-11 5-12 0-1-4 3-5 3-9 2 1 3 2 3 4 1-3 1-7 0-11z' fill='%23ff6a1a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f8f1,#081a13);--ink:light-dark(#0c2a1f,#e4f2e4);--soft:light-dark(#466053,#a5bfae);--line:light-dark(#c3d6c6,#214536);--stage:light-dark(#0d4030,#0b3426);--fire:#ff7424;--mint:#cfeccf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:auto}
+h1,h2,.big{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,52px)}h2{font-size:clamp(24px,2.6vw,32px)}
+#stage{background:var(--stage);color:#f1faf0;padding-block:clamp(22px,2.6vw,36px)}
+.lead{margin:10px 0 0;max-width:62ch;color:#cfe3d4}
+#side{display:grid;align-content:center}.play{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:14px}
+canvas{display:block;width:100%;aspect-ratio:1.62}
+.hud{display:flex;justify-content:space-between;gap:16px;align-items:end;font-variant-numeric:tabular-nums}
+.hud .big{font-size:clamp(28px,4vw,48px)}.hud div:last-child{text-align:right}
+.hud span,.lab{display:block;font-size:14px;color:#b9d3c1}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{padding:0;margin-bottom:6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label>span{display:flex;align-items:center;min-height:44px;padding:4px 14px;border:2px solid #5d8b76;border-radius:6px;font-weight:600}
+.chips input:checked+span{background:var(--mint);color:#0c2a1f;border-color:var(--mint)}
+.chips input:focus-visible+span,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffd9a0;outline-offset:2px}
+#custom{width:110px;min-height:44px;padding:4px 12px;font:600 16px Archivo,system-ui,sans-serif;color:#f1faf0;background:transparent;border:2px solid #5d8b76;border-radius:6px}
+#custom::placeholder{color:#b9d3c1;opacity:1}#custom.on{background:var(--mint);color:#0c2a1f;border-color:var(--mint)}#custom.bad{border-color:#ffb08a}
+#guessOut{font-size:26px;display:block}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--fire);cursor:pointer}
+button{font:700 17px Archivo,system-ui,sans-serif;min-height:48px;padding:8px 20px;border:0;border-radius:6px;cursor:pointer}
+#go{width:100%;min-height:58px;font:400 22px "Alfa Slab One",Rockwell,Georgia,serif;background:var(--fire);color:#1f0d02}
+#go:hover{background:#ff8b45}
+.real{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;color:#cfe3d4;cursor:pointer}.real input{width:20px;height:20px;accent-color:var(--fire)}
+#verdict .big{font-size:clamp(30px,3.4vw,42px);margin:2px 0 10px}#verdict p{margin:0 0 14px;color:#dcecdd}
+.row{display:flex;flex-wrap:wrap;gap:10px}.pale{background:var(--mint);color:#0c2a1f}.ghost{background:transparent;color:inherit;border:2px solid #5d8b76}
+#line{background:#092e22;border-radius:6px;padding:12px 14px;user-select:all}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin-top:20px}
+.live .big{font-size:clamp(32px,4vw,48px);font-variant-numeric:tabular-nums}
+.live p,.src p{margin:4px 0 0;color:var(--soft)}
+.src{border-top:1px solid var(--line)}.src .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 40px;margin-top:14px}
+.src .cols p{color:var(--ink)}a{color:inherit;text-underline-offset:3px}
+footer{padding-block:20px;border-top:1px solid var(--line)}
+@media(max-width:820px){.play{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+</head>
+<body>
+<main>
+<section class="band" id="stage"><div class="in">
+  <h1>How long would your AI plan last at Anthropic?</h1>
+  <p class="lead">The median Anthropic researcher now uses $23,000 of AI agents a day, at API list prices. Guess how long your money survives that. Then light it.</p>
+  <div class="play">
+    <div>
+      <canvas id="note" role="img" aria-label="A banknote with your amount on it"></canvas>
+      <div class="hud"><div><span>left</span><div class="big" id="left">$20</div></div><div><span id="speed">time burned</span><div class="big" id="clock">0:00</div></div></div>
+    </div>
+    <div id="side">
+      <form id="form">
+        <fieldset><legend>Your money</legend><div class="chips" id="money"></div></fieldset>
+        <fieldset><legend>Who spends it</legend><div class="chips" id="who"></div></fieldset>
+        <label for="guess"><b>Your guess: it lasts</b><output class="big" id="guessOut" for="guess"></output></label>
+        <input type="range" id="guess" min="0" max="1000" value="640">
+        <button id="go" type="submit">Light it</button>
+        <label class="real"><input type="checkbox" id="real"> real time, no fast forward</label>
+      </form>
+      <div id="verdict" hidden aria-live="polite">
+        <span class="lab" id="vlab">Your guess was</span>
+        <div class="big" id="vtime"></div>
+        <p id="vtext"></p>
+        <p id="line"></p>
+        <div class="row"><button class="pale" id="copy" type="button">Copy my result</button><button class="ghost" id="again" type="button">Burn another</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="after" hidden><div class="in">
+  <h2>Since you opened this page, one researcher has used</h2>
+  <div class="live" id="live"></div>
+</div></section>
+
+<section class="band src"><div class="in">
+  <h2>Where the numbers come from</h2>
+  <div class="cols">
+    <p><b>$23,000, $252,000 and $197 a day.</b> Anthropic, <a href="https://www.anthropic.com/research/ai-changing-ai-research">How AI is changing AI research</a>, December 21, 2026, Figure 1. Median and 90th percentile researcher, November 22 against January.</p>
+    <p><b>What they measure.</b> Usage of AI agents priced at API list prices, not what Anthropic pays. A 28-day average, only for the Research, Safety and Inference teams. Anthropic calls its estimates approximate.</p>
+    <p><b>$20, $100 and $200 plans.</b> <a href="https://claude.com/pricing">Claude pricing</a>, read December 22, 2026: Pro billed monthly, Max, Ultra.</p>
+    <p><b>What I calculated.</b> The daily figure divided by 86,400 seconds, as if the spending never slept. A plan is not billed like the API, so this compares prices, not how much Claude you get.</p>
+  </div>
+</div></section>
+</main>
+<footer class="band"><div class="in">made by giorgio · <a href="https://x.com/padogio1">@padogio1</a></div></footer>
+<script>
+// Burn my plan: how long does your money last at an Anthropic researcher's pace?
+var Burn = (function () {
+  const SOURCE = "https://www.anthropic.com/research/ai-changing-ai-research";
+  const DAY = 86400;
+  // API-equivalent spend per researcher per day, at list prices, 28-day average (Figure 1).
+  const BURNERS = {
+    median: { perDay: 23000, label: "Median now", who: "a median anthropic researcher", source: SOURCE },
+    top: { perDay: 252000, label: "Top 10% line", who: "a 90th percentile anthropic researcher", source: SOURCE },
+    january: { perDay: 197, label: "Median in January", who: "a median anthropic researcher in january", source: SOURCE }
+  };
+  const perSecond = id => BURNERS[id].perDay / DAY;
+  const secondsToBurn = (amount, id) => amount / perSecond(id);
+
+  function stateAt(amount, id, elapsed) {
+    const total = secondsToBurn(amount, id);
+    const t = Math.min(Math.max(elapsed, 0), total);
+    return { elapsed: t, left: amount * (1 - t / total), done: elapsed >= total };
+  }
+
+  function pair(value, big, small, size) {
+    let a = Math.floor(value / size), b = Math.round((value % size) / (size === 60 ? 1 : 60));
+    if (b === 60) { a += 1; b = 0; }
+    return b ? `${a} ${big} ${b} ${small}` : `${a} ${big}`;
+  }
+  const units = (n, word) => {
+    const v = n < 10 ? Math.round(n * 10) / 10 : Math.round(n);
+    return `${v.toLocaleString("en-US")} ${word}${v === 1 ? "" : "s"}`;
+  };
+  function formatDuration(s) {
+    if (s < 120) return units(s, "second");
+    if (s < 7170) return pair(s, "min", "s", 60);
+    if (s < 2 * DAY) return pair(s, "h", "min", 3600);
+    if (s < 730 * DAY) return units(s / DAY, "day");
+    return units(s / (365 * DAY), "year");
+  }
+
+  const formatOff = off => (off < 10 ? Math.round(off * 10) / 10 : Math.round(off)).toLocaleString("en-US") + "x";
+
+  function scoreGuess(guess, actual) {
+    const off = Math.max(guess / actual, actual / guess);
+    return {
+      off,
+      side: guess >= actual ? "long" : "short",
+      grade: off <= 1.25 ? "bullseye" : off <= 3 ? "close" : off <= 20 ? "off" : "way off"
+    };
+  }
+
+  const SHOW = 8; // a burn never takes more than 8 seconds on screen
+  const speedFor = seconds => Math.max(1, seconds / SHOW);
+
+  function parseAmount(text) {
+    const clean = String(text).replace(/[$,\s]/g, "");
+    if (!/^\d+(\.\d+)?$/.test(clean)) return null;
+    const n = Number(clean);
+    return n > 0 && n <= 1e9 ? n : null;
+  }
+
+  const money = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
+  function shareLine(amount, id, guess) {
+    const actual = secondsToBurn(amount, id);
+    return `i guessed ${money(amount)} would last ${formatDuration(guess)} at the pace of ${BURNERS[id].who}. ` +
+      `it lasted ${formatDuration(actual)}. off by ${formatOff(scoreGuess(guess, actual).off)}`;
+  }
+
+  return { BURNERS, perSecond, secondsToBurn, stateAt, formatDuration, formatOff, scoreGuess, speedFor, parseAmount, money, shareLine };
+})();
+if (typeof module !== "undefined") module.exports = Burn;
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const PLANS = [[20, "$20 Pro"], [100, "$100 Max"], [200, "$200 Ultra"]];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let amount = 20, who = "median", run = null, frame = 0;
+
+$("money").innerHTML = PLANS.map(([v, t], i) => `<label><input type="radio" name="money" value="${v}" ${i ? "" : "checked"}><span>${t}</span></label>`).join("") +
+  `<input id="custom" inputmode="decimal" autocomplete="off" placeholder="$ other" aria-label="Another amount in dollars">`;
+$("who").innerHTML = Object.entries(Burn.BURNERS).map(([k, b], i) => `<label><input type="radio" name="who" value="${k}" ${i ? "" : "checked"}><span>${b.label} · ${Burn.money(b.perDay)}/day</span></label>`).join("");
+
+// slider: 1 second to 1 year, on a log scale
+const guess = () => Math.pow(31536000, $("guess").value / 1000);
+const showGuess = () => { $("guessOut").textContent = Burn.formatDuration(guess()); $("guess").setAttribute("aria-valuetext", Burn.formatDuration(guess())); };
+
+/* the banknote */
+const cv = $("note"), cx = cv.getContext("2d"), art = document.createElement("canvas");
+let W, H, box, sparks = [], doneAt = 0;
+// soft round flame sprites, drawn once
+const glow = ["255,214,120", "255,120,28", "200,44,10"].map(rgb => {
+  const s = document.createElement("canvas"); s.width = s.height = 64; const c = s.getContext("2d"), g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, `rgba(${rgb},.95)`); g.addColorStop(.45, `rgba(${rgb},.42)`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(0, 0, 64, 64); return s;
+});
+function rosette(c, x, y, r, n, col) {
+  c.strokeStyle = col; c.lineWidth = Math.max(.7, W / 900);
+  for (let k = 0; k < 6; k++) {
+    c.beginPath();
+    for (let a = 0; a <= 180; a++) {
+      const t = a / 180 * Math.PI * 2, q = r * (.72 + .28 * Math.sin(n * t + k * Math.PI / 3)) * (1 - k * .07);
+      c.lineTo(x + Math.cos(t) * q, y + Math.sin(t) * q);
+    }
+    c.stroke();
+  }
+}
+function paint() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = W / 1.62;
+  cv.width = art.width = W * d; cv.height = art.height = H * d;
+  cx.setTransform(d, 0, 0, d, 0, 0);
+  const c = art.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0);
+  const w = W * .96, h = w / 2.15, x = W * .02, y = H - h - H * .05;
+  box = { x, y, w, h };
+  const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, "#def3da"); g.addColorStop(1, "#aedbb5");
+  c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+  c.strokeStyle = "rgba(20,90,60,.17)"; c.lineWidth = 1;
+  for (let i = -4; i < 30; i++) { c.beginPath(); for (let k = 0; k <= 60; k++) c.lineTo(x + w * k / 60, y + h * i / 26 + Math.sin(k / 5 + i / 3) * h * .035); c.stroke(); }
+  c.restore();
+  c.strokeStyle = "#17573f"; c.lineWidth = w * .008; c.strokeRect(x + w * .025, y + w * .025, w * .95, h - w * .05);
+  c.lineWidth = w * .002; c.strokeRect(x + w * .037, y + w * .037, w * .926, h - w * .074);
+  rosette(c, x + w * .79, y + h * .5, h * .33, 14, "rgba(23,87,63,.6)");
+  c.fillStyle = "#17573f"; c.beginPath(); c.arc(x + w * .79, y + h * .5, h * .17, 0, 7); c.fill();
+  // a prompt cursor where a president would be
+  c.strokeStyle = "#def3da"; c.lineWidth = h * .032; c.lineCap = c.lineJoin = "round";
+  c.beginPath(); c.moveTo(x + w * .79 - h * .08, y + h * .44); c.lineTo(x + w * .79 - h * .02, y + h * .5); c.lineTo(x + w * .79 - h * .08, y + h * .56); c.moveTo(x + w * .79 + h * .01, y + h * .57); c.lineTo(x + w * .79 + h * .08, y + h * .57); c.stroke();
+  const slab = s => `${s}px "Alfa Slab One",Rockwell,Georgia,serif`, txt = Burn.money(amount);
+  let s = h * .4; c.font = slab(s); while (c.measureText(txt).width > w * .52) c.font = slab(s *= .94);
+  c.fillStyle = "#0f4632"; c.textBaseline = "middle"; c.fillText(txt, x + w * .075, y + h * .52);
+  c.font = slab(h * .072); c.fillText("ONE MONTH OF AI", x + w * .08, y + h * .2);
+  c.font = `600 ${Math.max(9, h * .056)}px Archivo,sans-serif`; c.fillText("legal tender for prompts, tokens and retries", x + w * .08, y + h * .82);
+}
+const edge = (v, t) => Math.sin(v * 9 + t * 1.3) * .012 + Math.sin(v * 23 - t * 2.1) * .007 + Math.sin(v * 57 + t) * .004;
+function draw(p, t, dt) {
+  cx.clearRect(0, 0, W, H);
+  const { x, y, w, h } = box;
+  if (p <= 0) { cx.drawImage(art, 0, 0, W, H); return; }
+  const fx = v => Math.min(x + w, x + w * (1.03 - p * 1.06 + edge(v, t)));
+  if (p < 1) {
+    cx.save(); cx.beginPath(); cx.moveTo(x - 2, y - 2);
+    for (let i = 0; i <= 50; i++) cx.lineTo(fx(i / 50), y + h * i / 50);
+    cx.lineTo(x - 2, y + h + 2); cx.clip(); cx.drawImage(art, 0, 0, W, H);
+    const rim = (off, wide, col) => { cx.beginPath(); for (let i = 0; i <= 50; i++) cx.lineTo(fx(i / 50) - off, y + h * i / 50); cx.lineWidth = wide; cx.strokeStyle = col; cx.stroke(); };
+    rim(0, w * .075, "rgba(70,35,10,.35)"); rim(0, w * .04, "rgba(35,16,6,.75)"); rim(0, w * .017, "#ff5a12"); rim(0, w * .007, "#ffe08a");
+    cx.restore();
+    if (!still) for (let i = 0; i < 11; i++) { const v = Math.random(); sparks.push({ x: fx(v) - w * .004, y: y + h * v * .96, r: w * (.022 + Math.random() * .042), a: 0, l: .35 + Math.random() * .55, vx: (Math.random() - .4) * w * .07, vy: -h * (.3 + Math.random() * .55), ash: Math.random() < .05 }); }
+  }
+  sparks = sparks.filter(s => (s.a += dt) < s.l * (s.ash ? 3 : 1));
+  cx.save(); cx.globalCompositeOperation = "lighter";
+  for (const s of sparks) {
+    s.x += s.vx * dt + Math.sin(t * 7 + s.y / 30) * .5; s.y += s.vy * dt;
+    if (s.ash) continue;
+    const k = s.a / s.l; const q = s.r * (1 - k * .7);
+    cx.globalAlpha = (1 - k) * .34; cx.drawImage(glow[k < .12 ? 0 : k < .6 ? 1 : 2], s.x - q, s.y - q * 1.7, q * 2, q * 3.4);
+  }
+  cx.restore();
+  cx.fillStyle = "#e9d9c4"; for (const s of sparks) if (s.ash) { cx.globalAlpha = Math.max(0, 1 - s.a / (s.l * 3)); cx.fillRect(s.x, s.y, 2.5, 2.5); } cx.globalAlpha = 1;
+  if (p >= 1) { // a small heap of ash is all that is left
+    cx.fillStyle = "#3a3f39"; cx.beginPath(); cx.ellipse(x + w * .5, y + h, w * .3, h * .085, 0, Math.PI, 0); cx.fill();
+    cx.fillStyle = "#5b625a"; cx.beginPath(); cx.ellipse(x + w * .46, y + h, w * .17, h * .05, 0, Math.PI, 0); cx.fill();
+    // the answer, large, where the money used to be
+    const txt = Burn.formatDuration(run.total); let s = h * .42; cx.textAlign = "center"; cx.textBaseline = "middle";
+    const slab = z => `${z}px "Alfa Slab One",Rockwell,Georgia,serif`; cx.font = slab(s); while (cx.measureText(txt).width > w * .94) cx.font = slab(s *= .94);
+    cx.globalAlpha = still ? 1 : Math.min(1, doneAt / .35); cx.fillStyle = "#ff8b45"; cx.fillText(txt, x + w / 2, y + h * .34);
+    cx.fillStyle = "#cfeccf"; cx.font = `600 ${Math.max(15, h * .085)}px Archivo,sans-serif`; cx.fillText(`and ${Burn.money(amount)} was gone`, x + w / 2, y + h * .34 + s * .5 + h * .1);
+    cx.globalAlpha = 1; cx.textAlign = "left";
+  }
+}
+
+const cents = n => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const two = n => String(n).padStart(2, "0");
+function clock(s) {
+  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, q = Math.floor(s % 60);
+  return (d ? d.toLocaleString("en-US") + "d " : "") + (d || h ? h + ":" + two(m) : m) + ":" + two(q);
+}
+function reset() {
+  cancelAnimationFrame(frame); run = null; sparks = [];
+  $("form").hidden = false; $("verdict").hidden = true; $("side").style.minHeight = ""; $("go").textContent = "Light it";
+  $("left").textContent = Burn.money(amount); $("clock").textContent = "0:00"; $("speed").textContent = "time burned";
+  cv.setAttribute("aria-label", `A banknote worth ${Burn.money(amount)}`);
+  paint(); draw(0, 0, 0);
+}
+function light() {
+  const total = Burn.secondsToBurn(amount, who), speed = $("real").checked ? 1 : Burn.speedFor(total);
+  run = { total, speed, start: performance.now(), last: performance.now(), ended: 0 };
+  $("go").textContent = "Put it out";
+  if (innerWidth > 820) $("side").style.minHeight = $("side").offsetHeight + "px";
+  if (cv.getBoundingClientRect().top < 0) cv.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+  const x = speed < 10 ? speed.toFixed(1) : Math.round(speed).toLocaleString("en-US");
+  $("speed").textContent = speed > 1 ? `time burned, ${x}x speed` : "time burned, real time";
+  frame = requestAnimationFrame(tick);
+}
+function tick(now) {
+  if (!run) return;
+  const t = Math.max(0, now - run.start) / 1000, dt = Math.min(.05, Math.max(0, now - run.last) / 1000); run.last = now;
+  const s = Burn.stateAt(amount, who, t * run.speed);
+  $("left").textContent = cents(s.left); $("clock").textContent = clock(s.elapsed);
+  if (s.done && !run.ended) { run.ended = now; verdict(); }
+  doneAt = run.ended ? (now - run.ended) / 1000 : 0;
+  draw(s.elapsed / run.total, t, dt);
+  if (!run.ended || now - run.ended < 1800) frame = requestAnimationFrame(tick);
+}
+function verdict() {
+  const g = guess(), r = Burn.scoreGuess(g, run.total), off = Burn.formatOff(r.off);
+  $("vtime").textContent = r.grade === "bullseye" ? "Bullseye" : `${off} too ${r.side}`;
+  $("vtext").textContent = `You said ${Burn.formatDuration(g)}. ${Burn.money(amount)} lasted ${Burn.formatDuration(run.total)}.`;
+  $("line").textContent = Burn.shareLine(amount, who, g);
+  $("copy").textContent = "Copy my result";
+  $("form").hidden = true; $("verdict").hidden = false; $("after").hidden = false; $("again").focus({ preventScroll: true });
+}
+
+$("form").addEventListener("submit", e => { e.preventDefault(); if ($("custom").classList.contains("bad")) return $("custom").focus(); run ? reset() : light(); });
+$("form").addEventListener("change", e => {
+  if (e.target.name === "money") { amount = +e.target.value; $("custom").value = ""; $("custom").classList.remove("on", "bad"); reset(); }
+  if (e.target.name === "who") { who = e.target.value; reset(); }
+});
+$("custom").addEventListener("input", e => {
+  const v = Burn.parseAmount(e.target.value), empty = !e.target.value.trim();
+  e.target.classList.toggle("on", !!v); e.target.classList.toggle("bad", !v && !empty);
+  document.querySelectorAll("[name=money]").forEach((r, i) => r.checked = empty && !i);
+  if (v || empty) { amount = v || 20; reset(); }
+});
+$("guess").addEventListener("input", showGuess);
+$("again").addEventListener("click", () => { reset(); $("go").focus({ preventScroll: true }); });
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("line").textContent); $("copy").textContent = "Copied"; }
+  catch { getSelection().selectAllChildren($("line")); $("copy").textContent = "Selected, now copy"; }
+});
+
+const opened = performance.now();
+$("live").innerHTML = Object.entries(Burn.BURNERS).map(([k, b]) => `<div><div class="big" id="live-${k}">$0.00</div><p>${b.label}, ${Burn.money(b.perDay)} a day</p></div>`).join("");
+setInterval(() => { const s = (performance.now() - opened) / 1000; for (const k in Burn.BURNERS) $("live-" + k).textContent = cents(s * Burn.perSecond(k)); }, 100);
+
+let wide = 0;
+new ResizeObserver(() => { if (cv.clientWidth !== wide) { wide = cv.clientWidth; paint(); if (!run) draw(0, 0, 0); else if (run.ended) draw(1, 0, 0); } }).observe(cv);
+document.fonts?.ready.then(() => { paint(); if (!run) draw(0, 0, 0); });
+showGuess(); reset();
+}
+</script>
+</body>
+</html>
