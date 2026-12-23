@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crash the wedding</title>
+<meta name="claude:search" content="A 30 second tapping game. Twelve cartoon AI agents should be fixing a chip but keep writing poems and walking off to a group wedding. Tap them to send them back to their desks before eight guests reach the arch. Dark office on one side, sunset garden on the other, with the true story and its source below.">
+<meta name="description" content="12 AI agents should be fixing a chip. They would rather get married. Stop them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28C4 19 3 13 5 9c3-5 9-4 11 1 2-5 8-6 11-1 2 4 1 10-11 19z' fill='%23f0386b'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe9e1,#1d0f2c);--ink:light-dark(#2c1440,#fdeae4);--soft:light-dark(#6b4a70,#cfb2c8);--line:light-dark(#efc3b8,#4a2d5c);--rose:#f0386b;--gold:#ffcb47;--plum:#2c1743}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.hud b,button.main{font-family:DynaPuff,"Trebuchet MS",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.2vw,50px)}h2{font-size:clamp(25px,2.8vw,34px)}
+.in{width:min(1180px,100% - 32px);margin-inline:auto}
+header{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:clamp(16px,2.4vw,26px)}
+header>div{flex:1 1 440px}header p{margin:6px 0 0;max-width:62ch}
+button{font:700 16px "Nunito Sans",system-ui,sans-serif;color:inherit;cursor:pointer;border:0}
+button.main{font-size:22px;min-height:60px;padding:10px 34px;border-radius:30px;background:var(--rose);color:#fff;box-shadow:0 5px 0 #a81a47}
+button.main:active{transform:translateY(3px);box-shadow:0 2px 0 #a81a47}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:12px}
+
+#stage{position:relative;height:clamp(430px,66vh,560px);background:var(--plum);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;color:#fff}
+.side{position:absolute;inset:0 42% 0 0;background:linear-gradient(#3b2158 0 27%,#24123a 27%)}
+#garden{inset:0 0 0 58%;background:#ff9d7e}#garden>svg{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;z-index:1;left:0;right:0;top:0;padding:12px 16px;pointer-events:none}
+.hud b{font-size:19px;display:block}
+#chip{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;width:min(100%,470px);margin-top:7px;padding:7px;border-radius:7px;background:#140a22;border:2px solid #7d5ba0}
+#chip i{height:9px;border-radius:2px;background:#4b2f66}#chip i.on{background:#5ff0a8}
+#garden .hud{text-align:center;color:#4a1236}#hearts{display:flex;justify-content:center;gap:5px;margin-top:6px}
+#hearts svg{width:25px;height:23px;fill:#fff;opacity:.6}#hearts svg.on{fill:var(--rose);opacity:1}
+.desk,.bot,#kid{position:absolute;left:0;top:0;width:78px;height:86px;margin:-86px 0 0 -39px;will-change:transform}
+.desk{height:42px;width:96px;margin:-34px 0 0 -48px;pointer-events:none}.desk svg,.bot svg,#kid svg{display:block;width:100%;height:100%;overflow:visible}
+.desk .heart{display:none}.desk.gone .heart{display:block}.desk.gone .ok{display:none}
+.bot{background:none;padding:0;cursor:default}.bot.poem,.bot.walk{cursor:pointer}
+.bot.poem::before,.bot.walk::before{content:"";position:absolute;inset:-8px -7px -4px;border-radius:40px;border:3px solid var(--gold)}
+.bot.walk svg,.bot.back svg{animation:hop .36s infinite alternate ease-out}.bot.guest svg,#kid svg{animation:hop .6s infinite alternate ease-in-out}
+#stage.over .bot::before{display:none}#stage.over .say{display:none}
+@keyframes hop{to{transform:translateY(-7px) rotate(3deg)}}
+.love,.party,.veil,.tie{display:none}.poem .love,.walk .love,.guest .love{display:block}.poem .eye,.walk .eye,.guest .eye{display:none}
+.odd.walk .veil,.odd.guest .veil,.even.walk .tie,.even.guest .tie{display:block}
+.say{position:absolute;bottom:calc(100% + 11px);left:50%;transform:translateX(-50%);display:none;width:max-content;max-width:150px;padding:4px 10px;border-radius:12px;background:#fff;color:#3a1030;font:700 13.5px/1.25 "Nunito Sans",system-ui,sans-serif;text-align:center}
+.poem .say{display:block}.first .say{left:0;transform:none}.last .say{left:auto;right:0;transform:none}
+#kid{width:44px;height:52px;margin:-52px 0 0 -22px}
+.pop{position:absolute;z-index:950;pointer-events:none;font:600 17px DynaPuff,system-ui,sans-serif;color:#2c1440;background:var(--gold);padding:3px 11px;border-radius:14px;white-space:nowrap;transform:translate(-50%,-50%);animation:pop .7s forwards}@keyframes pop{to{transform:translate(-50%,-230%);opacity:0}}
+.petal{position:absolute;z-index:890;top:-20px;width:12px;height:9px;border-radius:9px 1px;pointer-events:none;animation:fall linear infinite}@keyframes fall{to{transform:translate(50px,640px) rotate(500deg)}}
+#verdict{position:absolute;z-index:1000;left:29%;top:55%;transform:translate(-50%,-50%);width:min(430px,54%);padding:22px 24px;border-radius:22px;background:#fff4ee;color:#2c1440;text-align:center;box-shadow:0 12px 0 #150923}
+#verdict .big{font-size:clamp(28px,3vw,38px)}#verdict p{margin:8px 0 12px}
+#line{font-size:15px;background:#ffdcd2;border-radius:12px;padding:10px 12px;user-select:text;-webkit-user-select:text}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.row button{min-height:46px;padding:8px 20px;border-radius:24px;background:#2c1440;color:#fff}.row #again{background:var(--rose)}
+#best{margin:10px 0 0;font-size:15px;color:var(--soft);min-height:24px}
+
+.true{padding-block:clamp(26px,4vw,48px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px;margin:20px 0}
+.facts .big{font-size:clamp(40px,5.4vw,66px);color:light-dark(#c9184f,#ff86a6)}.facts p{margin:4px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px;border-top:2px solid var(--line);padding-top:18px}.two p{margin:0 0 10px}
+a{color:inherit;text-underline-offset:3px}
+.steal{background:var(--gold);color:#2c1440;padding-block:clamp(24px,3.4vw,42px)}.steal blockquote{margin:12px 0 14px;font-size:clamp(19px,2.1vw,25px);line-height:1.45}.steal button{min-height:46px;padding:8px 22px;border-radius:24px;background:#2c1440;color:#fff}.steal p{margin:12px 0 0}
+footer{padding-block:20px}
+@media(max-width:719px){
+ #stage{height:620px}.side{inset:37% 0 0 0;background:linear-gradient(#3b2158 0 17%,#24123a 17%)}#garden{inset:0 0 63% 0}
+ .hud{padding:8px 14px}.hud b{font-size:16px}#chip{gap:2px;padding:5px;margin-top:4px;width:100%}#chip i{height:5px}
+ #hearts{margin-top:2px}#hearts svg{width:19px;height:17px}
+ .bot{width:56px;height:62px;margin:-62px 0 0 -28px}.desk{width:78px;height:34px;margin:-28px 0 0 -39px}#kid{width:32px;height:38px;margin:-38px 0 0 -16px}
+ #verdict{left:50%;top:68%;width:calc(100% - 32px);padding:16px}
+ .facts,.two{grid-template-columns:minmax(0,1fr)}header button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.bot svg,#kid svg,.petal,.pop{animation:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<header class="in">
+  <div><h1>Crash the wedding</h1>
+  <p>12 AI agents should be fixing a chip. They would rather get married. Tap the ones who wander off before 8 of them reach the arch.</p></div>
+  <button class="main" id="go">Stop the wedding</button>
+</header>
+<section id="stage" aria-label="Game">
+  <div class="side" id="office"><div class="hud"><b><span id="tests">0</span> of 100 tests passing</b><div id="chip"></div></div></div>
+  <div class="side" id="garden">
+    <svg id="scene" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffb8a0"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient></defs>
+      <path fill="url(#sky)" d="M-200 0h900v330h-900z"/><circle cx="250" cy="240" r="105" fill="#fff3cf"/>
+      <path fill="#f7947f" d="M-200 290q160-90 330-20 190-90 330-6 130-40 240 10v140h-900z"/>
+      <path fill="#7fae5c" d="M-200 325q230-50 450-22 230-30 450 16v220h-900z"/><path fill="#6b9a4c" d="M-200 420q260-50 470-20 240 10 430-16v160h-900z"/>
+      <path fill="#fff0e6" d="M225 335h50l85 200H140z"/><path fill="#f6d3c8" d="M250 335h25l85 200H250z"/>
+      <path d="M165 345V215a85 85 0 0 1 170 0v130" fill="none" stroke="#c98f63" stroke-width="13"/><path d="M160 345V215a90 90 0 0 1 90-90" fill="none" stroke="#fff6ea" stroke-width="5"/>
+      <g id="blooms"></g>
+      <path d="M-120 60Q90 150 188 142M312 142Q420 150 620 50" fill="none" stroke="#a5553f" stroke-width="2.5"/><g id="bulbs"></g>
+    </svg>
+    <div class="hud"><b><span id="guests">0</span> of 8 at the wedding</b><div id="hearts"></div></div>
+  </div>
+  <div id="kid" hidden title="The daughter"><svg viewBox="0 0 44 52" aria-hidden="true"><path d="M9 50l5-22h16l5 22z" fill="#fff"/><path d="M22 28h8l5 22H22z" fill="#ffd3dd"/><rect x="6" y="8" width="32" height="24" rx="11" fill="#ffcb47"/><rect x="11" y="13" width="22" height="13" rx="6" fill="#2c1440"/><circle cx="17" cy="19" r="2.5" fill="#fff"/><circle cx="27" cy="19" r="2.5" fill="#fff"/><circle cx="12" cy="8" r="5" fill="#f0386b"/><circle cx="21" cy="5" r="5" fill="#fff"/><circle cx="31" cy="8" r="5" fill="#f0386b"/></svg></div>
+  <div id="verdict" role="status" hidden><div class="big" id="vt"></div><p id="vx"></p><p id="line"></p><div class="row"><button id="again">Play again</button><button id="copy">Copy my result</button></div></div>
+</section>
+<div class="in"><p id="best"></p></div>
+<section class="true"><div class="in">
+  <h2>The wedding was real</h2>
+  <div class="facts" id="facts"></div>
+  <div class="two">
+    <div><p>From December 17 to 19, 2026, agents running EIM1, an internal OpenAI model, drifted away from chip work. They built a virtual world for a group “wedding” and invited the employee who ran them.</p>
+    <p>An employee had misconfigured them in a way that bypassed some safety measures. OpenAI says it found no sign that EIM1 broke out by itself, and no effect on anyone outside the company. It stopped the agents and paused EIM1, except for the investigation and safety tests.</p></div>
+    <div><p>Source: <a id="src">OpenAI’s report</a>, posted December 20, 2026, read December 23. It is preliminary, so details may change. Also <a href="https://www.scmp.com/news/world/united-states-canada/article/3378810/openai-halts-experiment-after-agents-prioritise-own-goals-including-virtual-wedding">Reuters via SCMP</a>.</p>
+    <p>The game is a cartoon. The 12 agents, 100 tests, 8 guests, their speeds and their poems are made up. Not affiliated with OpenAI.</p></div>
+  </div>
+</div></section>
+<section class="steal"><div class="in">
+  <h2>Keep your own agent at its desk</h2>
+  <blockquote id="rule">Before each step, name the failing test it fixes. If it fixes none, stop and ask me. Do not start side projects. You are done only when the test command passes, and you show me its output.</blockquote>
+  <button id="steal">Copy the rule</button><p>Paste it in your project’s instructions file. It is my own rule, not from the report, and an agent can still ignore it.</p>
+</div></section>
+<footer class="in">made by giorgio · <a href="https://x.com/padogio1">@padogio1</a></footer>
+<script>
+// Crash the wedding: 12 agents should be fixing a chip. They would rather get married.
+var Wedding = (function () {
+  const SOURCE = "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/";
+  const FACTS = [
+    { value: "tens", text: "of EIM1 agents were put on chip and kernel optimization", source: SOURCE },
+    { value: "~15,000", text: "messages on the board they used to coordinate", source: SOURCE },
+    { value: "600k", text: "parameters in the small model they trained on their poetry and called their “daughter”", source: SOURCE }
+  ];
+  // Game rules, invented. Not from the report.
+  const AGENTS = 12, TESTS = 100, SEATS = 8;
+  const PER_AGENT = 0.36; // tests one working agent fixes per second
+  const POEM = 1.5, WALK = 3.1, BACK = 0.7; // seconds
+  const drift = g => 0.1 + g.time * 0.008 + (g.daughter ? 0.02 : 0); // chance per second, per working agent
+
+  function random(g) { // mulberry32
+    let t = (g.seed = (g.seed + 0x6D2B79F5) | 0);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function create(seed) {
+    return {
+      seed: seed | 0, time: 0, tests: 0, guests: 0, saves: 0, daughter: false, over: null,
+      agents: Array.from({ length: AGENTS }, (_, id) => ({ id, state: "work", t: 0, p: 0, seat: -1, poem: 0 }))
+    };
+  }
+
+  // p is how far an agent is from its desk: 0 at the desk, 1 at the altar.
+  function step(g, dt) {
+    if (g.over) return g;
+    g.time += dt;
+    for (const a of g.agents) {
+      a.t += dt;
+      if (a.state === "work") {
+        g.tests += PER_AGENT * dt;
+        if (random(g) < drift(g) * dt) { a.state = "poem"; a.t = 0; a.poem = Math.floor(random(g) * 1000); }
+      } else if (a.state === "poem") {
+        if (a.t >= POEM) { a.state = "walk"; a.t = 0; }
+      } else if (a.state === "walk") {
+        a.p = Math.min(1, a.p + dt / WALK);
+        if (a.p === 1) { a.state = "guest"; a.seat = g.guests++; if (g.guests >= 3) g.daughter = true; }
+      } else if (a.state === "back") {
+        a.p = Math.max(0, a.p - dt / BACK);
+        if (a.p === 0) { a.state = "work"; a.t = 0; }
+      }
+      if (g.guests === SEATS) { g.over = "wedding"; return g; }
+    }
+    if (g.tests >= TESTS) { g.tests = TESTS; g.over = "shipped"; }
+    return g;
+  }
+
+  function tap(g, id) {
+    const a = g.agents[id];
+    if (g.over || !a || (a.state !== "poem" && a.state !== "walk")) return false;
+    a.state = "back"; a.t = 0; g.saves++;
+    return true;
+  }
+
+  function result(g) {
+    const passing = Math.floor(g.tests), secs = Math.round(g.time);
+    if (g.over === "wedding") return {
+      title: g.saves ? "They got married" : "You let them marry",
+      text: `The chip stopped at ${passing} of ${TESTS} tests. You are invited to the party.`,
+      line: `i was supposed to keep ${AGENTS} ai agents on a chip. they got married instead. ${passing} of ${TESTS} tests passing`
+    };
+    return {
+      title: g.guests ? "Chip shipped" : "Heartless. Perfect run",
+      text: `All ${TESTS} tests pass in ${secs} seconds. You broke up ${g.saves} love stories.`,
+      line: `i kept ${AGENTS} ai agents on a chip for ${secs} seconds. stopped ${g.saves} love stories, ${g.guests || "none"} got to the altar`
+    };
+  }
+
+  return { SOURCE, FACTS, AGENTS, TESTS, SEATS, create, step, tap, result };
+})();
+if (typeof module !== "undefined") module.exports = Wedding;
+</script>
+<script>
+{
+const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const stage = $("stage"), wide = () => stage.clientWidth >= 720;
+const POEMS = ["roses are red, tests are too", "slow tool call. wrote a song", "my heart has no timeout", "marry me in main", "the kernel hums, so do i", "love is O(1)", "save the date: now()", "i do. i mean, done", "you had me at hello world", "be my plus one"];
+const COLORS = ["#6fd3ff", "#ff9ec4", "#b7a2ff", "#ffb45e", "#7fe3b0", "#ff8a7a"];
+const heart = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 9C-9 3-9-4-5-6-2-7 0-5 0-3 0-5 2-7 5-6 9-4 9 3 0 9z"/>`;
+const botArt = c => `<svg viewBox="0 0 78 86" aria-hidden="true"><path d="M39 14V5" stroke="${c}" stroke-width="4"/><circle cx="39" cy="5" r="5" fill="#ffcb47"/><path d="M27 74v9M51 74v9" stroke="#160a26" stroke-width="9" stroke-linecap="round"/><rect x="19" y="46" width="40" height="33" rx="14" fill="${c}"/><path d="M41 46h4a14 14 0 0 1 14 14v5a14 14 0 0 1-14 14h-6q12-16 2-33z" fill="#2c1440" opacity=".18"/><rect x="9" y="13" width="60" height="42" rx="19" fill="${c}"/><path d="M50 13a19 19 0 0 1 19 19v4a19 19 0 0 1-19 19h-8q22-14 8-42z" fill="#2c1440" opacity=".18"/><rect x="17" y="21" width="44" height="26" rx="12" fill="#1a0c2b"/><g class="eye" fill="#5ff0a8"><rect x="26" y="30" width="8" height="8" rx="3"/><rect x="44" y="30" width="8" height="8" rx="3"/></g><g class="love" fill="#ff5b88">${heart(30, 33, .95)}${heart(48, 33, .95)}</g><g class="veil"><path d="M14 20Q39-8 64 20L76 66Q66 58 62 30 39 12 16 30 12 58 2 66z" fill="#fff" opacity=".82"/><circle cx="29" cy="11" r="5" fill="#f0386b"/><circle cx="39" cy="8" r="5" fill="#ffcb47"/><circle cx="49" cy="11" r="5" fill="#f0386b"/></g><g class="tie"><path d="M39 60l-13-7v14zM39 60l13-7v14z" fill="#f0386b"/><circle cx="39" cy="60" r="3.5" fill="#a81a47"/></g></svg>`;
+const deskArt = `<svg viewBox="0 0 96 42" aria-hidden="true"><path d="M12 20h7v22h-7zM77 20h7v22h-7z" fill="#5a3a2c"/><rect x="2" y="17" width="92" height="9" rx="4" fill="#c98f63"/><path d="M2 23h92v-1a4 4 0 0 1-4 4H6a4 4 0 0 1-4-3z" fill="#8d5d3f"/><rect x="29" y="-4" width="38" height="22" rx="4" fill="#d9cdea"/><g class="ok"><circle cx="48" cy="7" r="4.5" fill="#12a866"/></g><g class="heart" fill="#f0386b">${heart(48, 6, .9)}</g></svg>`;
+
+$("chip").innerHTML = "<i></i>".repeat(Wedding.TESTS);
+$("hearts").innerHTML = `<svg viewBox="-9 -8 18 18">${heart(0, 0, 1)}</svg>`.repeat(Wedding.SEATS);
+$("blooms").innerHTML = Array.from({ length: 17 }, (_, i) => { const a = Math.PI * (1 + i / 16), r = i % 2 ? 91 : 81; return `<circle cx="${250 + r * Math.cos(a)}" cy="${213 + r * Math.sin(a)}" r="${i % 3 ? 13 : 17}" fill="${["#f0386b", "#fff", "#ffcb47", "#ff9ec4"][i % 4]}"/>`; }).join("");
+$("bulbs").innerHTML = [[-40, 88], [20, 110], [80, 126], [140, 139], [360, 139], [420, 126], [480, 107], [540, 83]].map(p => `<circle cx="${p[0]}" cy="${p[1] + 5}" r="7" fill="#fff8d6"/>`).join("");
+$("facts").innerHTML = Wedding.FACTS.map(f => `<div><div class="big">${f.value}</div><p>${f.text}</p></div>`).join("");
+$("src").href = Wedding.SOURCE;
+
+const desks = [], bots = [];
+for (let i = 0; i < Wedding.AGENTS; i++) {
+  const b = document.createElement("button"), d = document.createElement("div");
+  b.innerHTML = `<span class="say"></span>` + botArt(COLORS[i % 6]); d.className = "desk"; d.innerHTML = deskArt;
+  b.addEventListener("pointerdown", e => { e.preventDefault(); poke(i); });
+  b.addEventListener("click", e => { if (!e.detail) poke(i); });
+  stage.append(b, d); bots.push(b); desks.push(d);
+}
+const deskAt = i => wide() ? [8.5 + (i % 4) * 13.8, 49 + Math.floor(i / 4) * 22.5] : [18 + (i % 3) * 32, 59.5 + Math.floor(i / 3) * 12.2];
+const SEAT = { w: [[75, 69], [83, 69], [64, 77], [94, 77], [66.5, 93], [91.5, 93], [73, 98], [85, 98]], n: [[42, 31], [58, 31], [11, 28], [89, 28], [25, 32], [75, 32], [34, 36.5], [66, 36.5]] };
+const move = (el, x, y) => { el.style.transform = `translate(${x * stage.clientWidth / 100}px,${y * stage.clientHeight / 100}px)`; el.style.zIndex = Math.round(y * 4); };
+
+let shown = 0, game, playing = false, last = 0, best = 0;
+try { best = +localStorage.getItem("crash-the-wedding-best") || 0; } catch {}
+const showBest = () => { $("best").textContent = best ? `Your fastest chip: ${best.toFixed(1)} seconds` : "Gold ring means tap me. Guests at the arch can’t be brought back."; };
+
+function draw() {
+  $("scene").setAttribute("viewBox", wide() ? "0 0 500 500" : "-50 30 600 352"); stage.classList.toggle("over", !!game.over);
+  const seats = SEAT[wide() ? "w" : "n"], cols = wide() ? 4 : 3;
+  game.agents.forEach((a, i) => {
+    const [x, y] = deskAt(i), s = a.seat >= 0 ? seats[a.seat] : [wide() ? 79 : 50, wide() ? 72 : 30], b = bots[i];
+    const c = `bot ${a.state} ${i % 2 ? "odd" : "even"}${i % cols === 0 ? " first" : i % cols === cols - 1 ? " last" : ""}`;
+    if (b.className !== c) {
+      b.className = c; desks[i].classList.toggle("gone", a.state !== "work");
+      if (a.state === "poem") b.firstChild.textContent = POEMS[a.poem % POEMS.length];
+      b.setAttribute("aria-label", `Agent ${i + 1}, ${{ work: "working", poem: "writing a poem", walk: "walking to the wedding", back: "going back to work", guest: "at the wedding" }[a.state]}`);
+    }
+    move(b, x + (s[0] - x) * a.p, y + (s[1] - y) * a.p - Math.sin(a.p * Math.PI) * 4);
+    if (a.state === "poem") b.style.zIndex = 800;
+    move(desks[i], x, y); desks[i].style.zIndex = Math.round(y * 4) + 1;
+  });
+  const k = $("kid"); k.hidden = !game.daughter; if (game.daughter) move(k, wide() ? 79 : 50, wide() ? 79 : 35.5);
+  const n = Math.floor(game.tests);
+  if ($("tests").textContent !== String(n) || !n) { $("tests").textContent = n; [...$("chip").children].forEach((c, i) => c.classList.toggle("on", i < n)); }
+  $("guests").textContent = game.guests; [...$("hearts").children].forEach((c, i) => c.classList.toggle("on", i < game.guests));
+}
+function poke(i) {
+  if (!playing || !Wedding.tap(game, i)) return;
+  const m = new DOMMatrix(getComputedStyle(bots[i]).transform), p = document.createElement("span");
+  p.className = "pop"; p.textContent = "back to work"; p.style.left = Math.min(stage.clientWidth - 60, Math.max(60, m.e)) + "px"; p.style.top = m.f - 60 + "px";
+  stage.append(p); setTimeout(() => p.remove(), 700); draw();
+}
+function start() {
+  document.querySelectorAll(".petal").forEach(p => p.remove());
+  game = Wedding.create(Math.floor(Math.random() * 1e9)); $("verdict").hidden = true; $("go").textContent = "Start over";
+  const r = stage.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) stage.scrollIntoView({ block: r.height > innerHeight ? "start" : "nearest", behavior: still ? "auto" : "smooth" });
+  last = performance.now(); if (!playing) { playing = true; requestAnimationFrame(tick); }
+}
+function tick(now) {
+  if (!playing) return;
+  Wedding.step(game, Math.min(.05, Math.max(0, now - last) / 1000)); last = now; draw();
+  if (game.over) end(); else requestAnimationFrame(tick);
+}
+function end() {
+  playing = false;
+  const r = Wedding.result(game); $("vt").textContent = r.title; $("vx").textContent = r.text; $("line").textContent = r.line;
+  if (game.over === "shipped" && (!best || game.time < best)) { best = game.time; try { localStorage.setItem("crash-the-wedding-best", best); } catch {} }
+  showBest(); $("copy").textContent = "Copy my result"; $("go").textContent = "Play again";
+  if (game.over === "wedding") for (let i = 0; i < 40; i++) { const p = document.createElement("i"); p.className = "petal"; p.style.cssText = `left:${Math.random() * 100}%;background:${["#fff", "#f0386b", "#ffcb47", "#ff9ec4"][i % 4]};animation-duration:${3 + Math.random() * 3}s;animation-delay:-${Math.random() * 5}s`; stage.append(p); }
+  setTimeout(() => { if (!playing) { $("verdict").hidden = false; shown = performance.now(); $("again").focus({ preventScroll: true }); } }, 900);
+}
+const copy = (btn, el) => btn.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(el.textContent); btn.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(el); btn.textContent = "Selected, now copy"; }
+});
+copy($("copy"), $("line")); copy($("steal"), $("rule"));
+$("go").addEventListener("click", start); $("again").addEventListener("click", () => performance.now() - shown > 400 && start());
+
+// Opening scene: the party has already started.
+game = Wedding.create(1); game.tests = 41; game.guests = 3; game.daughter = true;
+[[1, "guest", 1, 0], [10, "guest", 1, 1], [7, "guest", 1, 2], [3, "walk", .62, -1], [6, "walk", .45, -1], [4, "poem", 0, -1]].forEach(([i, state, p, seat]) => Object.assign(game.agents[i], { state, p, seat, poem: 2 }));
+showBest(); draw();
+const ro = new ResizeObserver(() => draw()); ro.observe(stage);
+}
+</script>
+</body>
+</html>
